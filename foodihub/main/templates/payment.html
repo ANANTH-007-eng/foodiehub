@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+  
+<link rel="stylesheet" href="{% static 'css/payment.css' %}">
+</head>
+
+<body>
+
+<!-- nav -->
+<header class="navbar">
+    <div class="logo">FOODIE HUB</div>
+   <nav class="nav-link">
+        <a href="{% url 'login' %}">LOGIN</a>
+      <a href="{% url 'home' %}">HOME</a>
+      <a href="{% url 'menu' %}">MENU</a>
+      <a href="{% url 'cart' %}">CART</a>
+      <a href="{% url 'contact' %}">CONTACT</a>
+    </nav>
+
+</header>
+
+<!-- Payment Box -->
+<div class="center">
+    <div class="box">
+    <h1>PAYMENT</h1>
+
+        <form method="POST" action="{% url 'payment' %}">
+        {% csrf_token %}
+
+        <label>NAME</label>
+        <input type="text" name="name" placeholder="Enter your Name" required><br><br>
+
+         <label>ADDRESS</label>
+        <input type="text" name="address" placeholder="Enter your address" required><br><br>
+
+
+        <label>AMOUNT</label>
+        <input type="number" name="amount" value="{{ total }}" readonly><br><br>
+
+        <label>PAYMENT METHOD</label>
+        <select name="method">
+           <option value="UPI">UPI</option>
+        <option value="COD">Cash on Delivery</option>
+    </select><br><br>
+            
+        <button type="submit">PAY NOW</button>
+    </form>
+ </div>
+</div>
+
+<!--footer-->
+<footer>
+    © 2025 FOODIE HUB | All Rights Reserved
+</footer>
+
+<script>
+function pay(){
+    alert("Payment Successful! 🎉");
+}
+</script>
+
+</body>
+</html>

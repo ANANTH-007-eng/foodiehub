@@ -1,0 +1,223 @@
+:root{
+    --bg:#eaebed;
+    --round:#ffffff;
+    --accent:#006989;
+    --muted:#00171f;
+    --radius:16px;
+    font-family:'Inter',system-ui;
+}
+
+/* BODY */
+body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--muted);
+    font-family: 'Inter', system-ui;
+}
+
+/* NAVBAR */
+.navbar{
+    background: var(--round);
+    padding:15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    color: var(--accent);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.nav-link a{
+    color: var(--muted);
+    margin-left: 22px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-link a:hover{
+    color: var(--accent);
+}
+
+/* OFFER TEXT */
+.offer {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 50px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+/* SEARCH BAR */
+.search-box {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box input {
+    padding: 12px;
+    width: 260px;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    background: var(--round);
+    color: var(--muted);
+}
+
+.search-box button {
+    padding: 12px 20px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #00516b;
+}
+
+/* MENU GRID */
+.menu, .name, .biriyani {
+    display: flex;
+    gap: 25px;
+    padding: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.item {
+    background: var(--round);
+    color: var(--muted);
+    padding: 15px;
+    border-radius: var(--radius);
+    border: 2px solid var(--accent);
+    width: 200px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,105,137,0.20);
+}
+
+.item:hover{
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,105,137,0.35);
+}
+
+.item img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.item h3 {
+    margin: 10px 0 5px;
+    color: var(--accent);
+}
+
+.item p{
+    color: var(--muted);
+}
+
+.item button {
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.item button:hover{
+    background: #00516b;
+    transform: scale(1.1);
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--round);
+    color: var(--accent);
+    border-top: 3px solid var(--accent);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    font-weight: bold;
+}
+
+/* MENU GRID */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px; /* space between boxes */
+    padding: 30px;
+}
+
+/* EACH MENU ITEM BOX */
+.item {
+    background: var(--round);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    width: 250px; /* fixed width for uniform boxes */
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,105,137,0.2);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.item:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,105,137,0.35);
+}
+
+.item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.item h3 {
+    margin: 10px 0 5px;
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.item p {
+    margin: 5px 0;
+    color: var(--muted);
+}
+
+/* BUTTONS */
+.item button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.item button:hover {
+    background: #00516b;
+    transform: scale(1.05);
+}

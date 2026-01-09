@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - FOODIE HUB</title>
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+</head>
+<body>
+
+    
+<header class="navbar">
+    <div class="logo">FOODIE HUB</div>
+    <nav class="nav-link">
+        <a href="{% url 'home' %}">HOME</a>
+        <a href="{% url 'menu' %}">MENU</a>
+        <a href="{% url 'cart' %}">CART</a>
+        <a href="{% url 'logout' %}">LOGOUT</a>
+        <a href="{% url 'contact' %}">CONTACT</a>
+    </nav>
+</header>
+
+    <form method="post" action="{% url 'address' %}">
+        {% csrf_token %}
+        <label>name</label>
+        <input type="text" name="name" placeholder="Enter your name" required><br><br>
+
+        <label>phone</label>
+        <input type="text" name="phone" placeholder="Enter your phone number" required><br><br>
+
+        <h2>Enter Your Address</h2>
+        <label for="address">Address:</label><br>
+        <textarea id="address" name="address" rows="4" cols="50" required></textarea><br><br>
+        <button type="submit">Submit Address</button>
+</body>
+</html>

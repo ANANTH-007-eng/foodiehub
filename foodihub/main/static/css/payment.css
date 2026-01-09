@@ -1,0 +1,109 @@
+:root{
+    --bg:#eaebed;
+    --round:#ffffff;
+    --accent:#006989;
+    --muted:#003543;
+    --glass:rgba(0,0,0,0.03);
+    font-family:'Inter',system-ui;
+}
+
+body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+/* navbar */
+.navbar{
+    background: var(--round);
+    padding:15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    color: var(--accent);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.nav-link a{
+    color: var(--muted);
+    margin-left: 22px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.nav-link a:hover{
+    color: var(--accent);
+}
+
+/* center box */
+.center{
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.box{
+    width: 330px;
+    background: var(--round);
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0,105,137,0.2);
+}
+
+.box h1{
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* input */
+input,select{
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid var(--accent);
+    border-radius: 7px;
+    background: var(--glass);
+    color: var(--muted);
+    font-weight: bold;
+}
+
+/* button */
+button{
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover{
+    background:#004b5f;
+    transform: scale(1.05);
+}
+
+/* footer */
+footer {
+    background-color: var(--round);
+    color: var(--accent);
+    border-top: 3px solid var(--accent);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    font-weight: bold;
+}

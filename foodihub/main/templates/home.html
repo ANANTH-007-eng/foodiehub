@@ -1,0 +1,268 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOODIE HUB</title>
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<style>
+   :root{
+            --bg:#eaebed;              /* Light background */
+            --round:#dce0e4;           /* Soft card color */
+            --accent:#006989;          /* Dark teal */
+            --muted:#363b3d;           /* Dark text */
+            --glass:rgba(0,0,0,0.05);
+            --radius:16px;
+            --card:#ffffff;           /* White cards */
+            font-family:'Inter',system-ui;
+        }
+
+        body{
+            margin: 0;
+            background: var(--bg);
+            color: var(--muted);
+            font-family:'Inter', system-ui;
+        }
+
+        /* navbar */
+        .navbar{
+            background: var(--card);
+            padding:15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #caced1;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo{
+            color: var(--accent);
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-link a{
+            color: var(--muted);
+            margin-left: 22px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-link a:hover{
+            color: var(--accent);
+        }
+
+        /* main */
+    
+.main{
+    position: relative;
+    height: 70vh;
+    background-image: url("{% static 'image/back.jfif' %}");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* dark overlay for readability */
+h1{
+  color: white;
+}
+
+/.main-text{
+    position: relative;
+    text-align: center;
+    color: white;
+}
+
+.search-box{
+    margin-top: 20px;
+}
+
+.search-box input{
+    padding: 12px;
+    width: 300px;
+    border-radius: 6px;
+    border: none;
+}
+
+.search-box button{
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: none;
+    background: #0d6efd;
+    color: white;
+    cursor: pointer;
+}
+
+ 
+
+        .search-box button:hover{
+            background: #058bb3;
+        }
+
+        /* features */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            font-size: 16px;
+            flex-wrap: wrap;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .features div{
+            background: var(--card);
+            padding: 12px 22px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            border: 1px solid #d0d4d8;
+        }
+
+        .features div:hover{
+            background: var(--round);
+            transform: translateY(-5px);
+        }
+
+        /* Product Cards */
+        .rounds{
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+
+        .round{
+            background: var(--card);
+            padding: 12px;
+            border-radius: 15px;
+            width: 170px;
+            position: relative;
+            border: 1px solid #caced1;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .thumb{
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            margin:-54px auto 8px;
+            background-size:cover;
+            background-position:center;
+            border:5px solid var(--bg)
+        }
+        
+        .tittle{
+            font-weight:700;
+            text-align:center;
+            margin:6px 0 4px;
+            color:#000;
+        }
+
+        .price{
+            color: var(--accent);
+            text-align:center;
+            font-weight:700
+        }
+
+        .rating{
+            font-size:12px;
+            color:gold;
+            text-align:center;
+            margin-top:8px;
+        }
+
+        footer {
+            background-color: var(--round);
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            font-weight: bold;
+        }
+
+        
+</style>
+
+</head>
+<body>
+
+<!-- navbar -->
+<header class="navbar">
+    <div class="logo">FOODIE HUB</div>
+    <nav class="nav-link">
+        <a href="{% url 'login' %}">LOGIN</a>
+      <a href="{% url 'home' %}">HOME</a>
+      <a href="{% url 'menu' %}">MENU</a>
+      <a href="{% url 'cart' %}">CART</a>
+      <a href="{% url 'contact' %}">CONTACT</a>
+</nav>
+
+</header>
+
+<!-- main -->
+<section class="main">
+    <div class="main-text">
+        <h1>Fresh & Fast Food Delivery</h1>
+
+        <div class="search-box">
+            <form method="GET" action="{% url 'menu' %}">
+                <input type="text" name="q" placeholder="Search your favorite food...">
+            
+                <button type="submit">SEARCH</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<div class="features">
+    <div>🚚 24/7 Delivery</div>
+    <div>🍽 2500+ Restaurants</div>
+    <div>📱 Order with App</div>
+    <div>⚡ Fast Delivery</div>
+</div>
+
+<!-- Products -->
+<div class="rounds">
+
+<div class="round">
+{% load static %}
+<div class="thumb" style="background-image: url('{% static "image/chcolate.jfif" %}')"></div>
+  <div class="tittle">CHOCOLATE CAKE</div>
+  <div class="price">₹300</div>
+  <div class="rating">★ 4.9</div>
+</div>
+
+<div class="round">
+  <div class="thumb" style="background-image: url('{% static "image/mutton biriyani.jfif" %}')"></div>
+  <div class="tittle">MUTTON BIRIYANI</div>
+  <div class="price">₹300</div>
+  <div class="rating">★ 4.9</div>
+</div>
+
+<div class="round">
+  <div class="thumb" style="background-image: url('{% static "image/pizza.jfif" %}')"></div>
+  <div class="tittle">PIZZA</div>
+  <div class="price">₹200</div>
+  <div class="rating">★ 4.9</div>
+</div>
+
+</div>
+
+<!-- footer -->
+<footer class="footer">
+    <p>@ 2025 FOODIE HUB | All rights reserved</p>
+</footer>
+
+</body>
+</html>
